@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif - Sistem Komputer XI</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f172a;
+        }
+        /* Custom Scrollbar for left panel content */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.4);
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(99, 102, 241, 0.7);
+        }
+        /* Glassmorphism utility */
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-100 flex items-center justify-center p-4 md:p-6 overflow-x-hidden">
+
+    <!-- Container Utama dengan Rasio 16:9 Maksimal -->
+    <div class="w-full max-w-7xl aspect-[16/9] min-h-[600px] bg-slate-950 rounded-3xl overflow-hidden shadow-2xl shadow-indigo-950/40 border border-slate-800/80 flex flex-col md:flex-row relative">
+        
+        <!-- DEKORASI BACKGROUND -->
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-indigo-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-emerald-500/5 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <!-- ================= SEPARUH KIRI: PANEL INTERAKTIF & MATERI ================= -->
+        <div class="w-full md:w-1/2 h-full flex flex-col justify-between p-6 z-10 border-r border-slate-800/60 overflow-hidden">
+            
+            <!-- Header Identitas & Penyusun -->
+            <div class="flex items-start justify-between border-b border-slate-800/80 pb-4 mb-4">
+                <div>
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 mb-1">
+                        Sistem Komputer • Kelas XI Fase F
+                    </div>
+                    <h1 class="text-xl md:text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-indigo-300">
+                        Sistem Komputer Interaktif
+                    </h1>
+                </div>
+                <div class="text-right text-[10px] md:text-xs text-slate-400">
+                    <p class="font-medium">Penyusun: <span class="text-indigo-300 font-semibold">Khafidhoh, S.T.</span></p>
+                    <p class="opacity-80">SMA Negeri 4 Pagaralam</p>
+                </div>
+            </div>
+
+            <!-- Tab Menu Navigasi -->
+            <div class="grid grid-cols-3 gap-2 p-1 bg-slate-900/90 rounded-xl border border-slate-800/50 mb-4">
+                <button onclick="switchTab('tujuan')" id="btn-tujuan" class="tab-btn flex items-center justify-center gap-2 py-2 px-3 text-sm font-semibold rounded-lg transition-all duration-300 bg-indigo-600 text-white shadow-lg shadow-indigo-600/25">
+                    <i data-lucide="target" class="w-4 h-4"></i>
+                    <span>Tujuan</span>
+                </button>
+                <button onclick="switchTab('materi')" id="btn-materi" class="tab-btn flex items-center justify-center gap-2 py-2 px-3 text-sm font-semibold text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 rounded-lg transition-all duration-300">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                    <span>Materi</span>
+                </button>
+                <button onclick="switchTab('evaluasi')" id="btn-evaluasi" class="tab-btn flex items-center justify-center gap-2 py-2 px-3 text-sm font-semibold text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 rounded-lg transition-all duration-300">
+                    <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                    <span>Evaluasi</span>
+                </button>
+            </div>
+
+            <!-- Konten Dinamis (Scrollable Content Area) -->
+            <div class="flex-grow overflow-y-auto custom-scrollbar pr-1.5 mb-4 text-slate-300 text-sm leading-relaxed">
+                
+                <!-- KONTEN 1: TUJUAN PEMBELAJARAN -->
+                <div id="pane-tujuan" class="tab-pane space-y-4">
+                    <div class="p-4 bg-slate-900/60 rounded-xl border border-slate-800/50">
+                        <h3 class="text-white font-bold text-base mb-3 flex items-center gap-2">
+                            <span class="p-1 rounded bg-indigo-500/20 text-indigo-400"><i data-lucide="compass" class="w-4 h-4"></i></span>
+                            Capaian Pembelajaran (Fase F)
+                        </h3>
+                        <p class="text-xs text-slate-400 italic">
+                            Pada akhir fase F, peserta didik mampu mengidentifikasi komponen utama arsitektur komputer, memahami siklus instruksi (Fetch-Execute), serta interaksi antara sistem operasi, perangkat keras, dan aplikasi.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h4 class="text-slate-200 font-semibold text-xs uppercase tracking-wider">Tujuan Spesifik Pembelajaran:</h4>
+                        
+                        <div class="flex gap-3 items-start p-3 bg-slate-900/30 rounded-lg hover:bg-slate-900/60 transition-colors">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-indigo-950 text-indigo-400 border border-indigo-800 flex items-center justify-center font-bold text-xs">1</span>
+                            <p class="text-xs text-slate-300">Menganalisis arsitektur internal processor (CPU), memori utama, dan modul input/output secara detail.</p>
+                        </div>
+                        
+                        <div class="flex gap-3 items-start p-3 bg-slate-900/30 rounded-lg hover:bg-slate-900/60 transition-colors">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-indigo-950 text-indigo-400 border border-indigo-800 flex items-center justify-center font-bold text-xs">2</span>
+                            <p class="text-xs text-slate-300">Memetakan dan mendemonstrasikan siklus kerja komputer dari pengambilan instruksi (fetch) hingga eksekusi (execute).</p>
+                        </div>
+
+                        <div class="flex gap-3 items-start p-3 bg-slate-900/30 rounded-lg hover:bg-slate-900/60 transition-colors">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-indigo-950 text-indigo-400 border border-indigo-800 flex items-center justify-center font-bold text-xs">3</span>
+                            <p class="text-xs text-slate-300">Menganalisis peran dan manajemen sumber daya oleh Sistem Operasi terhadap perangkat keras komputer.</p>
+                        </div>
+
+                        <div class="flex gap-3 items-start p-3 bg-slate-900/30 rounded-lg hover:bg-slate-900/60 transition-colors">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-indigo-950 text-indigo-400 border border-indigo-800 flex items-center justify-center font-bold text-xs">4</span>
+                            <p class="text-xs text-slate-300">Mengeksplorasi representasi sistem komputer fisik melalui media 3D/AR yang disematkan di sisi kanan layar.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KONTEN 2: URAIAN MATERI -->
+                <div id="pane-materi" class="tab-pane hidden space-y-4">
+                    <!-- Navigasi Sub-Materi internal -->
+                    <div class="flex gap-2 border-b border-slate-800 pb-2 overflow-x-auto whitespace-nowrap mb-3 text-xs custom-scrollbar">
+                        <button onclick="switchSubMateri(1)" id="sub-btn-1" class="sub-tab-btn px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 font-medium">1. Arsitektur Komputer</button>
+                        <button onclick="switchSubMateri(2)" id="sub-btn-2" class="sub-tab-btn px-3 py-1 rounded-full text-slate-400 hover:bg-slate-800">2. Siklus Instruksi</button>
+                        <button onclick="switchSubMateri(3)" id="sub-btn-3" class="sub-tab-btn px-3 py-1 rounded-full text-slate-400 hover:bg-slate-800">3. Sistem Operasi</button>
+                    </div>
+
+                    <!-- Sub Materi 1 -->
+                    <div id="sub-materi-1" class="sub-content space-y-3">
+                        <h3 class="text-white font-bold text-sm">Arsitektur Komputer & Organisasi Sistem</h3>
+                        <p class="text-xs text-slate-400">Arsitektur komputer berkaitan dengan atribut sistem yang berdampak langsung pada eksekusi logis program. Komponen dasarnya meliputi:</p>
+                        <ul class="space-y-2 text-xs">
+                            <li class="flex items-start gap-2 bg-slate-900/40 p-2.5 rounded-lg border border-slate-800/40">
+                                <b class="text-indigo-400">Processor (CPU):</b> Otak komputer yang mengontrol operasi dan melakukan pengolahan data. Terdiri dari ALU (Arithmetic Logic Unit), CU (Control Unit), dan Register.
+                            </li>
+                            <li class="flex items-start gap-2 bg-slate-900/40 p-2.5 rounded-lg border border-slate-800/40">
+                                <b class="text-indigo-400">Memori Utama:</b> Penyimpan sementara (RAM) yang menyimpan data dan instruksi yang akan diproses langsung oleh processor.
+                            </li>
+                            <li class="flex items-start gap-2 bg-slate-900/40 p-2.5 rounded-lg border border-slate-800/40">
+                                <b class="text-indigo-400">Input/Output (I/O) Module:</b> Penjembatan komunikasi antara komponen internal sistem dengan dunia luar (user/perangkat luar).
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Sub Materi 2 -->
+                    <div id="sub-materi-2" class="sub-content hidden space-y-3">
+                        <h3 class="text-white font-bold text-sm">Siklus Instruksi (Fetch-Execute Cycle)</h3>
+                        <p class="text-xs text-slate-400">Siklus dasar pengoperasian komputer yang terjadi di dalam CPU terdiri dari langkah berulang sebagai berikut:</p>
+                        <div class="relative pl-6 border-l border-indigo-500/40 space-y-3 py-1 text-xs">
+                            <div>
+                                <span class="absolute -left-[6px] top-1.5 w-3.5 h-3.5 rounded-full bg-indigo-500 border-2 border-slate-950"></span>
+                                <h4 class="font-bold text-slate-200">1. Fetch (Pengambilan)</h4>
+                                <p class="text-slate-400">CPU mengambil kode instruksi dari alamat memori yang ditunjukkan oleh Program Counter (PC).</p>
+                            </div>
+                            <div>
+                                <span class="absolute -left-[6px] top-1.5 w-3.5 h-3.5 rounded-full bg-indigo-500 border-2 border-slate-950"></span>
+                                <h4 class="font-bold text-slate-200">2. Decode (Penerjemahan)</h4>
+                                <p class="text-slate-400">Control Unit menginterpretasikan isi dari instruksi untuk mengetahui operasi apa yang harus dilakukan.</p>
+                            </div>
+                            <div>
+                                <span class="absolute -left-[6px] top-1.5 w-3.5 h-3.5 rounded-full bg-indigo-500 border-2 border-slate-950"></span>
+                                <h4 class="font-bold text-slate-200">3. Execute (Eksekusi)</h4>
+                                <p class="text-slate-400">Bagian fungsional CPU (seperti ALU) melakukan operasi matematika atau logika yang sesuai instruksi.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sub Materi 3 -->
+                    <div id="sub-materi-3" class="sub-content hidden space-y-3">
+                        <h3 class="text-white font-bold text-sm">Sistem Operasi sebagai Pengelola Sumber Daya</h3>
+                        <p class="text-xs text-slate-400">Sistem Operasi (OS) bertindak sebagai jembatan penengah antara Hardware dan Software Aplikasi pengguna. Fungsi-fungsi krusial OS meliputi:</p>
+                        <div class="grid grid-cols-2 gap-2 text-xs">
+                            <div class="p-2.5 bg-slate-900/50 rounded-lg border border-slate-800">
+                                <h4 class="font-bold text-indigo-400 mb-1">Manajemen Memori</h4>
+                                <p class="text-[11px] text-slate-400">Mengalokasikan dan membebaskan memori RAM agar aplikasi berjalan stabil.</p>
+                            </div>
+                            <div class="p-2.5 bg-slate-900/50 rounded-lg border border-slate-800">
+                                <h4 class="font-bold text-indigo-400 mb-1">Manajemen Proses</h4>
+                                <p class="text-[11px] text-slate-400">Penjadwalan eksekusi tugas mikro pada CPU (Multitasking).</p>
+                            </div>
+                            <div class="p-2.5 bg-slate-900/50 rounded-lg border border-slate-800">
+                                <h4 class="font-bold text-indigo-400 mb-1">Manajemen File</h4>
+                                <p class="text-[11px] text-slate-400">Pengorganisasian data persisten di dalam media penyimpanan (SSD/HDD).</p>
+                            </div>
+                            <div class="p-2.5 bg-slate-900/50 rounded-lg border border-slate-800">
+                                <h4 class="font-bold text-indigo-400 mb-1">Manajemen Device</h4>
+                                <p class="text-[11px] text-slate-400">Menyediakan driver agar komputer mengenali input/output device luar.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KONTEN 3: EVALUASI (10 SOAL PG) -->
+                <div id="pane-evaluasi" class="tab-pane hidden space-y-4">
+                    <!-- Tampilan Pembuka Kuis -->
+                    <div id="quiz-start-screen" class="space-y-4 text-center py-6">
+                        <div class="w-16 h-16 bg-indigo-500/15 rounded-full flex items-center justify-center mx-auto text-indigo-400 border border-indigo-500/30">
+                            <i data-lucide="help-circle" class="w-8 h-8"></i>
+                        </div>
+                        <div class="space-y-2">
+                            <h3 class="text-white font-bold text-base">Evaluasi Pemahaman Materi</h3>
+                            <p class="text-xs text-slate-400 px-6">
+                                Uji pengetahuan Anda dengan menjawab 10 soal evaluasi materi Sistem Komputer Kelas XI Fase F. Masing-masing soal memiliki 5 pilihan jawaban.
+                            </p>
+                        </div>
+                        <button onclick="startQuiz()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 transition-all text-white rounded-xl text-xs font-semibold shadow-lg shadow-indigo-600/30 inline-flex items-center gap-1.5">
+                            Mulai Evaluasi <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+
+                    <!-- Wadah Soal Dinamis (Sembunyi secara default) -->
+                    <div id="quiz-active-screen" class="hidden space-y-4">
+                        <!-- Progress Bar & Indikator Soal -->
+                        <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+                            <span class="font-semibold text-slate-200" id="question-number-indicator">Soal 1 dari 10</span>
+                            <span class="font-bold text-indigo-400" id="score-indicator">Skor: 0</span>
+                        </div>
+                        <div class="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden">
+                            <div id="quiz-progress-bar" class="bg-indigo-500 h-1.5 rounded-full transition-all duration-300" style="width: 10%"></div>
+                        </div>
+
+                        <!-- Teks Pertanyaan -->
+                        <div class="p-3 bg-slate-900/60 border border-slate-800 rounded-xl">
+                            <p class="text-xs md:text-sm font-semibold text-slate-200" id="question-text">
+                                Pertanyaan akan dimuat di sini...
+                            </p>
+                        </div>
+
+                        <!-- Opsi Jawaban (A, B, C, D, E) -->
+                        <div class="space-y-2" id="options-container">
+                            <!-- Opsi akan digenerate dari JavaScript -->
+                        </div>
+
+                        <!-- Tombol Navigasi Kuis -->
+                        <div class="flex items-center justify-between pt-2">
+                            <button id="quiz-prev-btn" onclick="prevQuestion()" disabled class="px-4 py-2 bg-slate-900 text-slate-500 rounded-lg text-xs font-semibold disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1">
+                                <i data-lucide="chevron-left" class="w-4 h-4"></i> Sebelumnya
+                            </button>
+                            <button id="quiz-next-btn" onclick="nextQuestion()" disabled class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-semibold disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1">
+                                Berikutnya <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Layar Hasil Skor Akhir (Sembunyi secara default) -->
+                    <div id="quiz-results-screen" class="hidden text-center py-6 space-y-4">
+                        <div id="result-icon-container" class="w-20 h-20 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full flex items-center justify-center mx-auto">
+                            <!-- Icon dinamis dari JS -->
+                        </div>
+                        <div class="space-y-1">
+                            <h3 class="text-white font-extrabold text-lg">Evaluasi Selesai!</h3>
+                            <p class="text-xs text-slate-400">Hasil rekapitulasi performa belajar Anda</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 max-w-xs mx-auto py-2">
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800">
+                                <span class="text-[10px] uppercase text-slate-400 block mb-1">Skor Akhir</span>
+                                <span id="final-score" class="text-2xl font-black text-indigo-400">0</span>
+                            </div>
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800">
+                                <span class="text-[10px] uppercase text-slate-400 block mb-1">Benar / Salah</span>
+                                <span id="final-ratio" class="text-base font-bold text-slate-200">0 / 0</span>
+                            </div>
+                        </div>
+                        <p id="result-feedback-text" class="text-xs text-slate-300 max-w-sm mx-auto px-4 leading-relaxed"></p>
+                        <div class="flex gap-2 justify-center pt-2">
+                            <button onclick="resetQuiz()" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-slate-300 rounded-xl text-xs font-semibold flex items-center gap-1">
+                                <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Ulangi Kuis
+                            </button>
+                            <button onclick="switchTab('materi')" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold flex items-center gap-1">
+                                <i data-lucide="book-open" class="w-4 h-4"></i> Pelajari Lagi
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Footer SMA Negeri 4 Pagaralam -->
+            <div class="border-t border-slate-900/80 pt-3 flex items-center justify-between text-[11px] text-slate-500">
+                <span class="flex items-center gap-1">
+                    <i data-lucide="shield" class="w-3.5 h-3.5 text-indigo-500/70"></i>
+                    Fase F Informatika
+                </span>
+                <span>SMA Negeri 4 Pagaralam &copy; 2026</span>
+            </div>
+
+        </div>
+
+        <!-- ================= SEPARUH KANAN: EMBEDDED 3D/AR VIEWER (ASSEMBLR EDU) ================= -->
+        <div class="w-full md:w-1/2 h-56 md:h-full relative overflow-hidden bg-slate-900 flex flex-col">
+            
+            <!-- Floating Indicator Title 3D -->
+            <div class="absolute top-4 left-4 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-950/80 text-white border border-slate-800/80 backdrop-blur-md shadow-lg">
+                <span class="flex h-2 w-2 relative">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+                <i data-lucide="box" class="w-3.5 h-3.5 text-indigo-400"></i>
+                <span>Sistem Komputer 3D/AR Model</span>
+            </div>
+
+            <!-- Floating Control Help -->
+            <div class="absolute bottom-4 right-4 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] bg-slate-950/80 text-slate-300 border border-slate-800/80 backdrop-blur-md shadow-lg pointer-events-none">
+                <i data-lucide="move" class="w-3 h-3 text-slate-400"></i>
+                <span>Gunakan mouse/sentuh untuk rotasi & zoom objek</span>
+            </div>
+
+            <!-- Area Embedded Iframe Assemblr Edu -->
+            <div class="w-full h-full flex-grow relative bg-slate-950">
+                <iframe 
+                    src="https://viewer.assemblrworld.com/Embed/-L9ezPFa379Phvca2vEx" 
+                    class="w-full h-full border-0" 
+                    allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN JAVASCRIPT LOGIC -->
+    <script>
+        // Inisialisasi ikon Lucide
+        lucide.createIcons();
+
+        // Database Soal Evaluasi Sistem Komputer Kelas XI Fase F (10 Soal, 5 Opsi, 1 Kunci)
+        const quizData = [
+            {
+                question: "Manakah di bawah ini yang merupakan siklus eksekusi instruksi komputer yang benar dan teratur pada CPU?",
+                options: [
+                    "Decode - Execute - Fetch",
+                    "Fetch - Decode - Execute",
+                    "Execute - Decode - Fetch",
+                    "Fetch - Execute - Decode",
+                    "Decode - Fetch - Execute"
+                ],
+                correct: 1 // Opsi B (indeks 1)
+            },
+            {
+                question: "Unit di dalam CPU yang bertugas melakukan perhitungan aritmatika dan operasi logika dasar adalah...",
+                options: [
+                    "Control Unit (CU)",
+                    "Internal Registers",
+                    "Arithmetic Logic Unit (ALU)",
+                    "System Bus",
+                    "Cache Memory"
+                ],
+                correct: 2 // Opsi C (indeks 2)
+            },
+            {
+                question: "Di mana alamat instruksi aktif yang saat ini sedang diproses oleh prosesor disimpan dalam arsitektur register?",
+                options: [
+                    "Program Counter (PC)",
+                    "Accumulator (ACC)",
+                    "Instruction Register (IR)",
+                    "Memory Buffer Register (MBR)",
+                    "Stack Pointer (SP)"
+                ],
+                correct: 2 // Opsi C (indeks 2)
+            },
+            {
+                question: "Mengapa memori cache dibutuhkan dalam sistem komputer, meskipun sudah ada memori utama (RAM)?",
+                options: [
+                    "Karena kapasitas penyimpanan cache jauh lebih besar dari RAM",
+                    "Untuk menjembatani perbedaan kecepatan akses antara prosesor yang sangat cepat dan RAM yang relatif lebih lambat",
+                    "Untuk menyimpan file sistem operasi secara permanen",
+                    "Untuk melidungi prosesor dari gangguan tegangan listrik statis",
+                    "Untuk mengubah instruksi perangkat lunak langsung menjadi data fisik"
+                ],
+                correct: 1 // Opsi B (indeks 1)
+            },
+            {
+                question: "Perangkat keras yang bertindak sebagai antarmuka/penghubung eksternal antara sistem komputer internal dengan jaringan internet adalah...",
+                options: [
+                    "VGA Card",
+                    "Network Interface Card (NIC)",
+                    "Sound Card",
+                    "Hard Disk Drive (HDD)",
+                    "Motherboard Bus"
+                ],
+                correct: 1 // Opsi B (indeks 1)
+            },
+            {
+                question: "Sistem operasi melakukan penjadwalan CPU untuk menentukan proses mana yang harus dieksekusi terlebih dahulu. Fungsi ini adalah bagian dari fungsi pengelolaan...",
+                options: [
+                    "Manajemen Memori",
+                    "Manajemen File",
+                    "Manajemen Proses",
+                    "Manajemen Device",
+                    "Manajemen Keamanan"
+                ],
+                correct: 2 // Opsi C (indeks 2)
+            },
+            {
+                question: "Apa fungsi utama dari Program Counter (PC) pada arsitektur CPU Von Neumann?",
+                options: [
+                    "Menyimpan nilai akumulasi perhitungan ALU",
+                    "Menghitung jumlah instruksi yang telah berhasil dijalankan selama sistem aktif",
+                    "Menyimpan alamat instruksi berikutnya yang akan diambil (fetch) dari memori",
+                    "Mengatur kecepatan clock speed sistem agar seimbang",
+                    "Menerjemahkan kode biner menjadi sinyal kontrol fisik"
+                ],
+                correct: 2 // Opsi C (indeks 2)
+            },
+            {
+                question: "Jenis memori yang bersifat non-volatile dan digunakan untuk menyimpan instruksi awal booting komputer (Basic Input Output System / BIOS) adalah...",
+                options: [
+                    "RAM (Random Access Memory)",
+                    "ROM (Read Only Memory)",
+                    "L1 Cache",
+                    "Virtual Memory",
+                    "SSD Storage"
+                ],
+                correct: 1 // Opsi B (indeks 1)
+            },
+            {
+                question: "Ketika beberapa aplikasi dibuka secara bersamaan dan sistem kekurangan memori fisik (RAM), sistem operasi akan memindahkan sebagian data ke penyimpanan sekunder sebagai memori cadangan. Istilah ini dikenal sebagai...",
+                options: [
+                    "Caching",
+                    "Pipelining",
+                    "Virtual Memory (Paging/Swapping)",
+                    "Multi-threading",
+                    "Overclocking"
+                ],
+                correct: 2 // Opsi C (indeks 2)
+            },
+            {
+                question: "Manakah komponen bus dalam komputer yang digunakan untuk mengirimkan sinyal kendali guna mengontrol aktivitas penulisan/pembacaan data dari dan ke memori utama?",
+                options: [
+                    "Data Bus",
+                    "Address Bus",
+                    "Control Bus",
+                    "Power Bus",
+                    "Expansion Bus"
+                ],
+                correct: 2 // Opsi C (indeks 2)
+            }
+        ];
+
+        // State Kuis
+        let currentQuestionIndex = 0;
+        let selectedAnswers = Array(quizData.length).fill(null);
+        let hasSubmitted = false;
+
+        // Navigasi Tab Utama (Tujuan, Materi, Evaluasi)
+        function switchTab(tabId) {
+            // Sembunyikan semua pane
+            document.querySelectorAll('.tab-pane').forEach(pane => {
+                pane.classList.add('hidden');
+            });
+            // Tampilkan pane aktif
+            document.getElementById(`pane-${tabId}`).classList.remove('hidden');
+
+            // Reset semua tombol tab style
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn flex items-center justify-center gap-2 py-2 px-3 text-sm font-semibold text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 rounded-lg transition-all duration-300";
+            });
+
+            // Set aktif style untuk tab terpilih
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            if (activeBtn) {
+                activeBtn.className = "tab-btn flex items-center justify-center gap-2 py-2 px-3 text-sm font-semibold rounded-lg transition-all duration-300 bg-indigo-600 text-white shadow-lg shadow-indigo-600/25";
+            }
+        }
+
+        // Navigasi Sub-Materi internal
+        function switchSubMateri(index) {
+            // Sembunyikan semua sub-materi
+            document.querySelectorAll('.sub-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            // Tampilkan sub-materi aktif
+            document.getElementById(`sub-materi-${index}`).classList.remove('hidden');
+
+            // Reset semua tombol sub-materi
+            document.querySelectorAll('.sub-tab-btn').forEach(btn => {
+                btn.className = "sub-tab-btn px-3 py-1 rounded-full text-slate-400 hover:bg-slate-800";
+            });
+
+            // Set aktif style pada tombol terpilih
+            document.getElementById(`sub-btn-${index}`).className = "sub-tab-btn px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 font-medium";
+        }
+
+        // FUNGSI ENGINE EVALUASI (KUIS)
+        function startQuiz() {
+            document.getElementById('quiz-start-screen').classList.add('hidden');
+            document.getElementById('quiz-active-screen').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const data = quizData[currentQuestionIndex];
+            
+            // Perbarui indikator
+            document.getElementById('question-number-indicator').textContent = `Soal ${currentQuestionIndex + 1} dari ${quizData.length}`;
+            document.getElementById('question-text').textContent = data.question;
+            
+            // Perbarui progress bar
+            const percent = ((currentQuestionIndex + 1) / quizData.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${percent}%`;
+
+            // Buat opsi pilihan ganda
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            const alphabetLabels = ['A', 'B', 'C', 'D', 'E'];
+
+            data.options.forEach((option, idx) => {
+                const isSelected = selectedAnswers[currentQuestionIndex] === idx;
+                
+                // Styling dinamis berdasarkan pilihan aktif
+                const optionBtn = document.createElement('button');
+                optionBtn.onclick = () => selectOption(idx);
+                optionBtn.className = `w-full text-left p-3 rounded-xl border text-xs flex items-center gap-3 transition-all duration-200 ${
+                    isSelected 
+                    ? 'bg-indigo-600/20 border-indigo-500 text-white shadow-md' 
+                    : 'bg-slate-900/50 border-slate-800 text-slate-300 hover:bg-slate-900/80 hover:border-slate-700'
+                }`;
+
+                // Label A, B, C, D, E bubble
+                const bubble = document.createElement('span');
+                bubble.className = `w-6 h-6 flex items-center justify-center rounded-full text-[10px] font-bold ${
+                    isSelected 
+                    ? 'bg-indigo-500 text-white' 
+                    : 'bg-slate-800 text-slate-400'
+                }`;
+                bubble.textContent = alphabetLabels[idx];
+
+                // Label Teks Opsi
+                const text = document.createElement('span');
+                text.className = 'flex-grow';
+                text.textContent = option;
+
+                optionBtn.appendChild(bubble);
+                optionBtn.appendChild(text);
+                optionsContainer.appendChild(optionBtn);
+            });
+
+            // Atur tombol prev & next
+            document.getElementById('quiz-prev-btn').disabled = currentQuestionIndex === 0;
+            
+            // Tombol "Berikutnya" berubah menjadi "Selesai & Kirim" di soal terakhir
+            const nextBtn = document.getElementById('quiz-next-btn');
+            if (currentQuestionIndex === quizData.length - 1) {
+                nextBtn.innerHTML = `Selesai & Kirim <i data-lucide="check" class="w-4 h-4"></i>`;
+                // Aktifkan tombol selesai hanya jika soal terakhir sudah dijawab
+                nextBtn.disabled = selectedAnswers[currentQuestionIndex] === null;
+            } else {
+                nextBtn.innerHTML = `Berikutnya <i data-lucide="chevron-right" class="w-4 h-4"></i>`;
+                nextBtn.disabled = selectedAnswers[currentQuestionIndex] === null;
+            }
+            
+            // Hitung skor sementara
+            calculateCurrentScore();
+            lucide.createIcons();
+        }
+
+        function selectOption(optionIndex) {
+            selectedAnswers[currentQuestionIndex] = optionIndex;
+            // Aktifkan tombol berikutnya setelah user memilih
+            document.getElementById('quiz-next-btn').disabled = false;
+            loadQuestion();
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                // Submit Kuis (Soal Terakhir)
+                showQuizResults();
+            }
+        }
+
+        function calculateCurrentScore() {
+            let correctCount = 0;
+            selectedAnswers.forEach((ans, index) => {
+                if (ans === quizData[index].correct) {
+                    correctCount++;
+                }
+            });
+            const score = Math.round((correctCount / quizData.length) * 100);
+            document.getElementById('score-indicator').textContent = `Skor: ${score}`;
+            return { score, correctCount };
+        }
+
+        function showQuizResults() {
+            const { score, correctCount } = calculateCurrentScore();
+            const wrongCount = quizData.length - correctCount;
+
+            document.getElementById('quiz-active-screen').classList.add('hidden');
+            document.getElementById('quiz-results-screen').classList.remove('remove');
+            document.getElementById('quiz-results-screen').classList.remove('hidden');
+
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('final-ratio').textContent = `${correctCount} B / ${wrongCount} S`;
+
+            // Atur feedback & icon sesuai capaian nilai
+            const iconContainer = document.getElementById('result-icon-container');
+            const feedbackText = document.getElementById('result-feedback-text');
+
+            if (score >= 80) {
+                iconContainer.className = "w-20 h-20 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full flex items-center justify-center mx-auto";
+                iconContainer.innerHTML = `<i data-lucide="trophy" class="w-10 h-10"></i>`;
+                feedbackText.textContent = `Sangat Luar Biasa! Anda telah memahami konsep inti dari Arsitektur Sistem Komputer Kelas XI dengan sempurna. Pertahankan prestasi belajar Anda!`;
+            } else if (score >= 60) {
+                iconContainer.className = "w-20 h-20 bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded-full flex items-center justify-center mx-auto";
+                iconContainer.innerHTML = `<i data-lucide="award" class="w-10 h-10"></i>`;
+                feedbackText.textContent = `Bagus! Anda sudah menguasai sebagian besar materi. Pelajari kembali materi tentang Siklus Instruksi CPU & Sistem Operasi untuk mendapatkan skor sempurna.`;
+            } else {
+                iconContainer.className = "w-20 h-20 bg-rose-500/10 text-rose-400 border border-rose-500/20 rounded-full flex items-center justify-center mx-auto";
+                iconContainer.innerHTML = `<i data-lucide="alert-triangle" class="w-10 h-10"></i>`;
+                feedbackText.textContent = `Yuk Belajar Lagi! Beberapa konsep dasar sistem komputer masih memerlukan pemahaman lebih lanjut. Baca materi pelajaran dan gunakan representasi 3D di sebelah kanan untuk memperjelas visualisasi.`;
+            }
+
+            lucide.createIcons();
+        }
+
+        function resetQuiz() {
+            currentQuestionIndex = 0;
+            selectedAnswers = Array(quizData.length).fill(null);
+            document.getElementById('quiz-results-screen').classList.add('hidden');
+            document.getElementById('quiz-start-screen').classList.remove('hidden');
+            document.getElementById('score-indicator').textContent = "Skor: 0";
+        }
+    </script>
+</body>
+</html>
